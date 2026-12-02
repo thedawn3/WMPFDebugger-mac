@@ -48,6 +48,11 @@ stable mode intended to reduce `WeApp` renderer crashes:
 The more aggressive native rewrites are still available through `start:compat`,
 `start:full`, or explicit runtime flags when needed.
 
+Note on entry points: `src/index.js` / `yarn start` defaults to `WMPF_SAFE_MODE=1`
+(stable mode), whereas the guided shortcut `make up` (`yarn start:guided`) defaults
+to `full` mode; use `make up-stable` (`yarn start:guided:stable`) for guided stable
+startup.
+
 ### 3. Runtime switches were added
 
 `src/index.js` now supports runtime flags and matching environment variables so

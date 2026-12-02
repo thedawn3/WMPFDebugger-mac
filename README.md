@@ -22,7 +22,7 @@ macOS 上的微信小程序远程调试桥，基于微信私有远程调试协�
 相对 mac 直接基线，这个整理版新增了几类改动：
 
 - 自动识别微信 `4.1.7 (34371)`，并映射到 `18788` 偏移配置
-- 默认启用稳定模式，降低 `WeApp` 闪退概率
+- 底层 `yarn start`（`src/index.js`）默认启用稳定模式（`WMPF_SAFE_MODE=1`），降低 `WeApp` 闪退概率；引导入口 `make up` 默认走全功能模式，需保守引导请用 `make up-stable` / `make stable`
 - 默认只附加主 `WeChatAppEx` 进程，不再默认扫全部 `--type=` 子进程
 - hook 增加运行时开关，可按需禁用高风险 patch
 - 补充协议级验证脚本，便于在没有稳定 DevTools UI 的情况下做回归测试
@@ -80,7 +80,7 @@ yarn
 2. 在仓库目录执行：
 
 ```bash
-cd /Users/thedawn/codex-work/playground/wechat-devtools-417/WMPFDebugger-mac-fork
+cd /path/to/WMPFDebugger-mac
 make up
 ```
 
