@@ -2,6 +2,8 @@
 
 macOS 版本的微信小程序调试工具（支持 Intel x64 和 Apple Silicon arm64）
 
+> **安全与授权边界：** 优先使用官方微信开发者工具，仅调试自己拥有或明确获准调试的目标。不要为日常使用关闭 macOS SIP；如果系统保护阻止调试，请在获授权、隔离的测试环境内评估，不要降低生产或个人主机的防护。两个调试端口只监听 IPv4 回环、限制连接数，并拒绝不受信任的浏览器来源。无 Origin 的本机工具仍可连接；这些限制不验证本机进程身份，切勿将调试端口转发到网络。
+
 ## 项目简介
 
 本项目基于以下两个优秀的开源项目修改而成：
@@ -28,21 +30,21 @@ macOS 版本的微信小程序调试工具（支持 Intel x64 和 Apple Silicon 
 - **包管理器**：yarn
 - **浏览器**：基于 Chromium 的浏览器（如 Chrome、Edge 等）
 - **微信**：已安装并运行微信 macOS 版本
-- **关闭SIP**：您必须关闭电脑的SIP，否则frida没有权限
+- **调试权限**：如遇到 macOS 权限限制，请使用受控测试环境或官方工具。
 
 ## 安装
 
 **第 1 步** 克隆仓库并安装依赖
 
 ```bash
-git clone https://github.com/your-username/WMPFDebugger-mac
+git clone https://github.com/thedawn3/WMPFDebugger-mac
 cd WMPFDebugger-mac
 yarn
 ```
 
 ## 使用方法
 
-**第 2 步** 运行调试服务器（请注意需要关闭SIP不然会报错）
+**第 2 步** 在获授权的环境中运行调试服务器
 
 ```bash
 node src/index.js
@@ -68,7 +70,7 @@ node src/index.js
 devtools://devtools/bundled/inspector.html?ws=127.0.0.1:62000
 ```
 
-即可开始调试。你可以修改 `src/index.ts` 中的 `CDP_PORT` 常量来更改端口号（默认为 62000）。
+你可以修改 `src/index.js` 中的 `CDP_PORT` 常量来更改端口号（默认为 62000）。
 
 ## 支持的版本
 
@@ -154,6 +156,9 @@ WMPFDebugger-mac/
 ## 许可证
 
 本项目采用 GPL-2.0 许可证开源。
+
+- 再分发 GPLv2 覆盖的代码时保留原版权、许可和免责声明，并依 GPLv2 标注修改；再分发其二进制时，按 GPLv2 第 3 条提供相应源代码或满足条款允许的替代方式。
+- `src/third-party/` 下的 `RemoteDebugCodex.js`、`RemoteDebugConstants.js`、`RemoteDebugUtils.js` 与 `WARemoteDebugProtobuf.js` 为上游从微信开发者工具提取的代码；仓库 GPLv2 文件不授予这些第三方材料的分发权。分发前独立核实许可和来源，未获必要授权时不要分发这些文件或含它们的产物。
 
 ## 免责声明
 
