@@ -2,6 +2,8 @@
 
 macOS 上的微信小程序远程调试桥，基于微信私有远程调试协议转成标准 Chrome DevTools Protocol (CDP)。
 
+> **安全与授权边界：** 优先使用官方工具，仅调试自己拥有或明确获准调试的目标。不要为日常使用关闭 SIP；如果系统保护阻止调试，请在获授权、隔离的测试环境内评估。两个端口仅监听 IPv4 回环，限制连接数并拒绝不受信任的浏览器来源。无 Origin 的本机工具仍可连接；这些限制不验证本机进程身份，切勿将端口转发到网络。
+
 这个仓库当前已经整理成适合长期维护的 fork 基线，重点针对本机验证过的微信 `4.1.7 (34371)` / `XWEB 18788` 场景做了稳定性修正。
 
 ## Lineage
@@ -64,7 +66,7 @@ defaults read /Applications/WeChat.app/Contents/MacOS/WeChatAppEx.app/Contents/I
 - yarn
 - Chromium 内核浏览器，推荐 `Google Chrome`
 - 已安装并运行微信 macOS 版
-- SIP 已关闭，否则 Frida 无法附加
+- 如遇到 macOS 调试权限限制，请使用隔离的测试环境或官方工具。
 
 ## Install
 
@@ -113,8 +115,8 @@ make up-stable-open
 [doctor] Initial process state: WeChat=1 WeChatAppEx=1 Helpers=... WeApp=0
 [doctor] WeChat is running, but no WeApp renderer detected yet
 [doctor] Please open the target mini program business page in WeChat
-[server] debug server running on ws://localhost:9421
-[server] proxy server running on ws://localhost:62000
+[server] debug server running on ws://127.0.0.1:9421
+[server] proxy server running on ws://127.0.0.1:62000
 [frida] Selected WeChatAppEx process(es): ...
 [frida] Loaded script from: ...
 [frida] Successfully attached to PID ...
@@ -357,3 +359,6 @@ WMPFDebugger-mac/
 ## Disclaimer
 
 仅供学习和授权环境下的本地研究使用。使用本项目产生的任何风险由使用者自行承担。
+
+- 再分发 GPLv2 覆盖的代码时保留原版权、许可和免责声明，并依 GPLv2 标注修改；再分发其二进制时，按 GPLv2 第 3 条提供相应源代码或满足条款允许的替代方式。
+- `src/third-party/` 下的 `RemoteDebugCodex.js`、`RemoteDebugConstants.js`、`RemoteDebugUtils.js` 与 `WARemoteDebugProtobuf.js` 为上游从微信开发者工具提取的代码；仓库 GPLv2 文件不授予这些第三方材料的分发权。分发前独立核实许可和来源，未获必要授权时不要分发这些文件或含它们的产物。
