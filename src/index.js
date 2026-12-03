@@ -3,6 +3,7 @@ const { EventEmitter } = require("node:events");
 const path = require("node:path");
 const WebSocket = require("ws");
 const { execSync } = require("child_process");
+const { createLoopbackServer } = require("./loopback-server.js");
 
 // 假设这些是 CommonJS 模块
 const codex = require("./third-party/RemoteDebugCodex.js");
@@ -72,8 +73,8 @@ const VERSION_ALIASES = {
 };
 
 const debug_server = () => {
-    const wss = new WebSocket.Server({ port: DEBUG_PORT });
-    console.log(`[server] debug server running on ws://localhost:${DEBUG_PORT}`);
+    const wss = createLoopbackServer(DEBUG_PORT);
+    console.log(`[server] debug server running on ws://127.0.0.1:${DEBUG_PORT}`);
 
     let messageCounter = 0;
 
@@ -152,8 +153,8 @@ const debug_server = () => {
 };
 
 const proxy_server = () => {
-    const wss = new WebSocket.Server({ port: CDP_PORT });
-    console.log(`[server] proxy server running on ws://localhost:${CDP_PORT}`);
+    const wss = createLoopbackServer(CDP_PORT, true);
+    console.log(`[server] proxy server running on ws://127.0.0.1:${CDP_PORT}`);
 
     const onMessage = (message) => {
         debugMessageEmitter.emit("proxymessage", message);
@@ -480,8 +481,8 @@ const main = async () => {
 
         console.log(
             "[main] Servers started. Press Ctrl+C to stop.\n" +
-            `Debug endpoint: ws://localhost:${DEBUG_PORT}\n` +
-            `CDP endpoint:   ws://localhost:${CDP_PORT}`
+            `Debug endpoint: ws://127.0.0.1:${DEBUG_PORT}\n` +
+            `CDP endpoint:   ws://127.0.0.1:${CDP_PORT}`
         );
     } catch (error) {
         console.error("[main] Error starting services:", error);

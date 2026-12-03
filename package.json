@@ -5,6 +5,7 @@
   "license": "GPL-2.0-only",
   "author": "evi0s",
   "scripts": {
+    "test": "node --test",
     "start": "node src/index.js",
     "start:stable": "WMPF_SAFE_MODE=1 node src/index.js",
     "start:compat": "WMPF_SAFE_MODE=1 WMPF_FORCE_LOADSTART_FLAG=1 WMPF_REWRITE_SCENE=1 WMPF_PATCH_CDP_FILTER=1 node src/index.js --force-loadstart-flag",
@@ -23,8 +24,8 @@
   },
   "dependencies": {
     "frida": "^17.3.2",
-    "protobufjs": "^7.5.4",
-    "ws": "^8.18.3"
+    "protobufjs": "^7.6.6",
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@types/node": "^24.5.2",
