@@ -66,7 +66,7 @@ defaults read /Applications/WeChat.app/Contents/MacOS/WeChatAppEx.app/Contents/I
 - yarn
 - Chromium 内核浏览器，推荐 `Google Chrome`
 - 已安装并运行微信 macOS 版
-- 如遇到 macOS 调试权限限制，请使用隔离的测试环境或官方工具。
+- Frida 附加微信进程需要关闭 SIP；只在专用测试机上关闭，调试结束后执行 `csrutil enable` 恢复。
 
 ## Install
 

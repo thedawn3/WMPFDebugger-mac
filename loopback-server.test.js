@@ -24,6 +24,7 @@ async function connect(url, options) {
 }
 
 test("only the CDP listener accepts a DevTools Origin; both reject ordinary sites", async (t) => {
+    const warn = t.mock.method(console, "warn");
     const debug = await start(t, false);
     const cdp = await start(t, true);
     await connect(debug);
@@ -33,10 +34,17 @@ test("only the CDP listener accepts a DevTools Origin; both reject ordinary site
         await assert.rejects(connect(url, { headers: { Host: "example.test" } }), /401/);
     }
     await assert.rejects(connect(debug, { origin: "devtools://devtools" }), /401/);
+    assert.ok(warn.mock.calls.some((call) => call.arguments.some((arg) =>
+        String(arg).includes("Origin 不受信") && String(arg).includes("https://example.test")
+    )));
 });
 
 test("listener rejects new connections at the connection limit", async (t) => {
+    const warn = t.mock.method(console, "warn");
     const url = await start(t, false);
     for (let i = 0; i < MAX_CONNECTIONS; i++) await connect(url);
     await assert.rejects(connect(url), /401/);
+    assert.ok(warn.mock.calls.some((call) => call.arguments.some((arg) =>
+        String(arg).includes("连接数已达上限")
+    )));
 });
